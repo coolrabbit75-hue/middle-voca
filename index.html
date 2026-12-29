@@ -2235,7 +2235,7 @@ async function startFight(){
  save();
  try{localStorage.setItem(PASSKEY,JSON.stringify({code:Gate.info().code,n:S.fight.u,l:S.fight.l,h:S.fight.h}))}catch{toast('이 브라우저에 저장할 수 없어서 전투를 열 수 없어요.');return}
  try{await Gate.flush()}catch{}
- location.href='game/index.html?v=1229m';
+ location.href='game/index.html?v=1229q';
 }
 function fightBox(){
  const n=ticketsLeft(),l=S.fight.l,h=S.fight.h,can=l>0||n>0||teacher();
