@@ -611,7 +611,7 @@ h1{font-family:"EokLogo","Noto Sans KR",sans-serif;font-weight:900;letter-spacin
 .mrm>i.done{background:#ffd45a;box-shadow:0 0 0 1.5px #8a5a00,0 1px 3px #0006}.mrm>i.next{background:#fff;box-shadow:0 0 0 2px #ff6a2c,0 0 8px 2px #ff9a4a}
 .mrhero{position:absolute;width:42px;height:42px;margin:-40px 0 0 -21px;filter:drop-shadow(0 0 1.500px #fff) drop-shadow(0 2px 2px #0007);animation:mrbob 1.6s ease-in-out infinite}.mrhero img,.mrhero canvas{width:100%;height:100%;object-fit:contain;object-position:50% 100%;display:block}.mrhero.back img,.mrhero.back canvas{transform:scaleX(-1)}
 @keyframes mrbob{50%{translate:0 -3px}}@media(prefers-reduced-motion:reduce){.mrhero{animation:none}}
-.soonbox{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px 16px;border-radius:18px;background:#fff;border:1.5px dashed #b9aef0;color:var(--ink)}.soonbox b{font-size:17px}.arena{flex-wrap:wrap;border-style:solid}.arena>span{flex:1 1 180px}.arena b i{font-style:normal;font-size:14px;color:#5945ce;margin-left:4px}.tkline{margin:0;padding:10px 14px;border:1px solid #d8d0ff;border-radius:12px;background:#f5f2ff;color:#33307a;text-align:center}.tkline b{color:#5945ce}.tkfull{color:#c2410c;font-size:13px!important}.tkmax{font-style:normal;font-size:.55em;opacity:.6}.arena button{flex:1 1 100%;min-height:52px;font-size:17px;font-weight:800}.soonbox span small{display:block;margin-top:3px;font-size:13.5px;line-height:1.45;color:var(--dim);word-break:keep-all}.soonbox em{flex:none;text-align:center;font-style:normal;font-weight:900;font-size:24px;color:#5945ce;white-space:nowrap}.soonbox em small{display:block;font-size:12px;font-weight:700;color:var(--dim)}
+.soonbox{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px 16px;border-radius:18px;background:#fff;border:1.5px dashed #b9aef0;color:var(--ink)}.soonbox b{font-size:17px}.arena{flex-wrap:wrap;border-style:solid}.arena>span{flex:1 1 180px}.arena b i{font-style:normal;font-size:14px;color:#5945ce;margin-left:4px}.life{color:#e5304a}.arena em small+small,.arena em .life~small{display:block;font-size:12px;opacity:.75;margin-top:2px}.tkline{margin:0;padding:10px 14px;border:1px solid #d8d0ff;border-radius:12px;background:#f5f2ff;color:#33307a;text-align:center}.tkline b{color:#5945ce}.tkfull{color:#c2410c;font-size:13px!important}.tkmax{font-style:normal;font-size:.55em;opacity:.6}.arena button{flex:1 1 100%;min-height:52px;font-size:17px;font-weight:800}.soonbox span small{display:block;margin-top:3px;font-size:13.5px;line-height:1.45;color:var(--dim);word-break:keep-all}.soonbox em{flex:none;text-align:center;font-style:normal;font-weight:900;font-size:24px;color:#5945ce;white-space:nowrap}.soonbox em small{display:block;font-size:12px;font-weight:700;color:var(--dim)}
 @media(min-width:900px){.overview.overview:not([hidden]){display:grid;grid-template-columns:1fr minmax(0,460px)}.overview>.hero{grid-row:1/3}#mini#mini{border-top:0;border-left:1px solid #e3e0f3}#tierbar{border-left:1px solid #e3e0f3}.overview>#weeks{grid-column:1/3}.overview>.hero.hero{display:grid;align-content:center;justify-items:start;gap:18px;padding:26px 34px}.overview>.hero .summary{width:52%}.overview>.hero .art{width:38%;height:80%;top:10%;right:3%}}
 #enter.cute{background:#8fdcff;justify-content:flex-start;padding-top:8vh;gap:6px}#enter.cute .erays{display:none}#enter.cute .fx2{z-index:0}
 #enter.cute .ecard.ecard{width:min(236px,62vw);padding:13px 16px 15px;border-radius:24px;box-shadow:inset 0 0 0 2px #ffffffa0,0 14px 34px -10px #2a1a5a99}#enter.cute .emblem{width:52px;height:52px}#enter.cute .ecard.ecard b{font-size:32px}#enter.cute .ecard.ecard small{font-size:15px;margin-top:4px}#enter.cute .ecard.ecard span{font-size:14px;margin-top:2px}
@@ -781,14 +781,20 @@ document.querySelectorAll('[data-icon]').forEach(e=>e.innerHTML=icon(e.dataset.i
 function button(i,title,fn,cl=''){return `<button class="icon ${cl}" title="${title}" aria-label="${title}" onclick="${fn}">${icon(i)}</button>`}
 const KEY='eoksu.mid.voca', SIZE=20, FAIL=6, GAIN=20-FAIL, byId=id=>id>1e4?DW[id-10001]:words[id-1];
 const weeks=Array.from({length:15},(_,i)=>i?words.filter(w=>w.week===i):words);
-const newState=()=>({v:7,week:1,known:{},star:{},hide:{},log:{},place:{},live:null,chunks:{},wrong:{pre:{},post:{}},last:{},sound:true,voice:'f',dir:'en',time:7,gear:{},hero:'cat',look:-1,dun:{},items:{},fight:{u:0,l:0,h:null,r:0,d:'',k:[],x:0}});
-// 전투: u=지금까지 쓴 출전권, l=이번 판에 남은 목숨, h=영웅(레벨과 장비). r=어제까지 다시 통과한 예선 수, d=오늘 날짜, k=오늘 다시 통과한 예선(같은 예선은 하루 한 번만 센다), x=10장이 넘어서 못 받은 장수. 폰을 바꿔도 이어지게 기록에 함께 넣는다
-const LIVES=3;
-const FREETK=5,MAXTK=10,dayNow=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
-function okFight(f){const o={u:0,l:0,h:null,r:0,d:'',k:[],x:0};if(!f||typeof f!=='object')return o;if(Number.isInteger(f.u)&&f.u>=0&&f.u<1e5)o.u=f.u;if(Number.isInteger(f.l)&&f.l>=0&&f.l<=LIVES)o.l=f.l;for(const q of ['r','x'])if(Number.isInteger(f[q])&&f[q]>=0&&f[q]<1e5)o[q]=f[q];if(typeof f.d==='string'&&/^\d{4}-\d\d-\d\d$/.test(f.d)&&Array.isArray(f.k)){o.d=f.d;o.k=[...new Set(f.k.filter(q=>typeof q==='string'&&q.length<12))].slice(0,200)}o.h=okHero(f.h);const hs=okHero(f.hs);if(hs)o.hs=hs;return o}
+const newState=()=>({v:7,week:1,known:{},star:{},hide:{},log:{},place:{},live:null,chunks:{},wrong:{pre:{},post:{}},last:{},sound:true,voice:'f',dir:'en',time:7,gear:{},hero:'cat',look:-1,dun:{},items:{},fight:{v:2,b:FREE,n:0,z:[],d:'',u:0,e:0,h:null,f:1}});
+// 전투: 목숨. b=받은 밑천(선물이나 옛 출전권을 옮긴 것), n=지금까지 죽어서 쓴 목숨, z=두 번째 통과까지 받은 예선, d=날짜, u=그날 쓴 목숨, e=그날 시험으로 번 목숨, h·hs=영웅, f=새로 시작한 기록, lt·lg=마지막으로 다녀온 전투의 번호와 거기서 이미 뺀 목숨. 모은 목숨 = b + 시험으로 번 것 - n
+const FREE=10,DAYMAX=10,dayNow=()=>{const d=new Date(Date.now()-6*36e5);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+function okFight(f){
+ if(!f||typeof f!=='object')f={};const I=(q,lo=0)=>Number.isInteger(f[q])&&f[q]>=lo&&f[q]<1e6?f[q]:0,day=typeof f.d==='string'&&/^\d{4}-\d\d-\d\d$/.test(f.d),L=a=>Array.isArray(a)?[...new Set(a.filter(q=>typeof q==='string'&&q.length<12))].slice(0,300):[],o=f.v===2?{v:2,b:I('b',-1e6),n:I('n'),z:L(f.z),d:day?f.d:'',u:day?I('u'):0,e:day?I('e'):0,...(f.f?{f:1}:{}),...(Number.isSafeInteger(f.lt)&&f.lt>0?{lt:f.lt,lg:I('lg')}:{})}:{u:I('u'),l:Math.min(3,I('l')),r:I('r'),x:I('x'),d:day?f.d:'',k:day?L(f.k):[]};
+ o.h=okHero(f.h);const hs=okHero(f.hs);if(hs)o.hs=hs;return o}
+// 시험으로 번 목숨: 승급전 첫 통과 6, 두 번째 3. 배치고사 6. 예선 첫 통과 2, 두 번째 1. 떨어진 횟수는 보지 않는다
+function earned(s,z=s.fight.z||[]){let a=0;for(const k of WEEKS){a+=[0,6,9][Math.min(2,(s.log[k]||[]).filter(e=>e.p).length)]+(s.place[k]===1?6:0);for(let i=0;i<partCount(k);i++)if(s.chunks[partKey(chunk(weeks[k],i))])a+=2+(z.includes(k+'.'+i)?1:0)}return a}
+// 옛 기록: 남은 출전권 1장 = 목숨 3개, 하던 판에 남은 목숨도 더한다. 이미 통과한 시험의 첫 번째 몫은 받은 것으로 치고, 두 번째 몫은 남긴다
+function lifeMove(s){const f=s.fight,ps=k=>(s.log[k]||[]).some(e=>e.p),pt=k=>{let n=0;for(let i=0;i<partCount(k);i++)if(ps(k)||s.chunks[partKey(chunk(weeks[k],i))])n++;return n},tk=WEEKS.reduce((a,k)=>a+(s.place[k]===1?partCount(k):pt(k))+(ps(k)?1:0),0),left=Math.max(0,Math.min(10,5+tk+Math.floor((f.r+f.k.length)/2)-f.u-f.x));
+ return{v:2,b:left*3+f.l-earned(s,[]),n:0,z:[],d:'',u:0,e:0,h:f.h,...(f.hs?{hs:f.hs}:{}),ol:f.l,ou:f.u}}
 function okHero(h){return h&&typeof h==='object'&&Number.isInteger(h.lv)&&h.lv>0&&JSON.stringify(h).length<20000?h:null}
 const heroRank=h=>h?h.lv*1e6+(h.xp||0):0;
-function mixFight(a,b){const hs=heroRank(a.hs)>=heroRank(b.hs)?a.hs:b.hs;const m=a.u>b.u?a:b.u>a.u?b:a.l<=b.l?a:b;const n=a.d>=b.d?a:b,o=n===a?b:a,same=a.d===b.d;return{u:m.u,l:m.l,h:heroRank(a.h)>=heroRank(b.h)?a.h:b.h,...(hs?{hs}:{}),r:same?Math.max(a.r,b.r):Math.max(n.r,o.r+o.k.length),d:n.d,k:same?[...new Set([...a.k,...b.k])]:n.k,x:Math.max(a.x,b.x)}}
+function mixFight(a,b){const top=(p,q)=>heroRank(p)>=heroRank(q)?p:q,hs=top(a.hs,b.hs),n=a.d>=b.d?a:b,same=a.d===b.d,g=q=>same?Math.max(a[q],b[q]):n[q];return{v:2,b:a.f&&!b.f?b.b:b.f&&!a.f?a.b:Math.min(a.b,b.b),n:Math.max(a.n,b.n),z:[...new Set([...a.z,...b.z])],d:n.d,u:g('u'),e:g('e'),h:top(a.h,b.h)||null,...(hs?{hs}:{}),...(a.f&&b.f?{f:1}:{}),...((q=>q.lt?{lt:q.lt,lg:q.lg||0}:{})((a.lt||0)>=(b.lt||0)?a:b))}}
 function normalize(obj,legacy=false){
  if(!obj||typeof obj!=='object'||(!legacy&&obj.v!==7))throw Error();
  let s=newState();
@@ -845,7 +851,7 @@ function normalize(obj,legacy=false){
   const cover=new Set(Object.keys(s.chunks).filter(k=>k.split('-').length>SIZE).flatMap(k=>k.split('-').map(Number)));
   weeks.slice(1).forEach(a=>{for(let i=0;i*SIZE<a.length;i++){const c=chunk(a,i);if(c.every(w=>cover.has(w.id)))s.chunks[partKey(c)]=true}});
  }
- return s;
+ if(s.fight.v!==2)s.fight=lifeMove(s);return s;
 }
 // 티어: 모은 콩이 곧 티어다. 통과하면 20 - 틀린 개수, 떨어지면 6개를 넘긴 만큼 깎이고 그 주차를 다시 통과하면 돌아온다.
 const TIERS=[['아이언','#4b5a6b','#a3b4c6','#1f2833','#fff'],['브론즈','#b05a27','#ffb07a','#5c2608','#fff'],['실버','#b3c1d3','#ffffff','#4d5e74','#1b2633'],['골드','#efb01c','#fff2a8','#8a5600','#382300'],['플래티넘','#6cafb6','#d8f0f1','#1d5a62','#0a3036'],['에메랄드','#0d5a3a','#2f9268','#07382a','#fff'],['다이아','#253e9c','#587cdc','#15235e','#fff'],['마스터','#43177c','#8450c6','#270a4d','#fff'],['그랜드마스터','#781420','#b9464f','#460810','#fff'],['챌린저','#114870','#4088ba','#082b45','#fff']]; // 이름, 기본색, 밝은색, 어두운색, 글자색
@@ -2071,7 +2077,7 @@ function unpause(){
 function finish(){
  stopQuizTimers();const r=run,n=r.items.length;run=null;holdBack(false);if($('sure').open)$('sure').close('no');
  if(r.mode==='dun'){dunDone(r);return}
- const passed=r.wrong.length<=r.allow,rate=score(r.correct,n),k=r.week;
+ const e0=earned(S),passed=r.wrong.length<=r.allow,rate=score(r.correct,n),k=r.week;
  let prize=null,opened=false;
  if(r.mode==='week'){
   const before=total(),was=myTier();
@@ -2079,10 +2085,10 @@ function finish(){
   prize={before,was,after:total(),now:myTier()};if(passed&&logOf(k).filter(e=>e.p).length===1){const g=KONG.GEAR[gearCount()-1];S.gear[g.slot]=g.id}
  }
  if(r.mode==='place'){S.place[k]=passed?1:0;opened=passed}
- let tk=null;const hadTk=ticketsLeft();
- if(r.mode==='chunk'&&passed){const had=bossOpen(r.extra.k),pk=partKey(r.items);if(partDone(r.extra.k,r.extra.i)||S.place[r.extra.k]===1)tk=redo(r.extra.k+'.'+r.extra.i);S.chunks[pk]=true;opened=!had&&bossOpen(r.extra.k)}
+ let tk=null;
+ if(r.mode==='chunk'&&passed){const had=bossOpen(r.extra.k),pk=partKey(r.items);if(S.chunks[pk]){const z=r.extra.k+'.'+r.extra.i;if(!S.fight.z.includes(z))S.fight.z.push(z)}S.chunks[pk]=true;opened=!had&&bossOpen(r.extra.k)}
  if(r.ranked)heroNews=!passed?{t:'fail',w:r.wrong.length}:r.mode==='chunk'?{t:'part',k:r.extra.k,i:r.extra.i,all:partsOf(r.extra.k)===6}:r.mode==='week'?{t:'boss',up:LOOKAT.includes(gearCount())&&logOf(k).filter(e=>e.p).length===1}:null;
- {const over=trimTickets(),n=ticketsLeft();if(!tk&&(n!==hadTk||over)&&!teacher())tk=n>hadTk?{one:1,over}:{full:1}}
+ if(passed&&!teacher()&&['chunk','week','place'].includes(r.mode)){const n=earned(S)-e0;if(n>0){rollDay();S.fight.e+=n}tk={n}}
  S.live=null;
  cat=r.mode==='wrong'?r.extra.cat:passed?'post':'pre';
  r.wrong.forEach(w=>S.wrong[cat][w.id]=(S.wrong[cat][w.id]||0)+1);
@@ -2197,34 +2203,22 @@ const mySkills=()=>WEEKS.filter(k=>partsOf(k)===6).map(k=>k-1);
 const GRADE=k=>!k?'초등 필수 ~ 중학 심화':k<4?'초등 필수':k<8?'중학 기본':k<12?'중학 실력':'중학 심화';
 const HEROSRC=(who,i)=>window.HEROIMG?.[who+i]||`hero/${who}_${i}.webp`;
 let heroNews=null,heroView=null;
-const GAME=false; // 공부용: 전투·던전은 잠그고, 통과한 시험만큼 출전권만 모은다. 게임이 다 되면 true
-const tickets=()=>WEEKS.reduce((a,k)=>a+(S.place[k]===1?6:partsOf(k))+(weekPassed(k)?1:0),0);
-// 전투는 game/ 폴더의 게임에서 한다. 들어갈 때 출전권 한 장으로 목숨 세 개를 받고, 다녀오면 남은 목숨과 영웅을 기록에 옮긴다
-const PASSKEY='eoksu.mid.fight',teacher=()=>window.Gate?.info()?.kind==='선생님',redone=()=>S.fight.r+S.fight.k.length,got=()=>FREETK+tickets()+Math.floor(redone()/2)-S.fight.u-S.fight.x;
-// 처음 시작하는 사람에게는 다섯 장(FREETK)을 그냥 준다. 들고 있는 출전권은 10장까지. 넘친 장수는 x에 적어 두고 세지 않는다
-// 목숨이 셋 그대로면(한 번도 안 죽었으면) 그 판의 출전권은 아직 쓰지 않은 것으로 센다. 처음 죽을 때 한 장이 준다
-const ticketsHeld=()=>Math.min(MAXTK,ticketsLeft()+(S.fight.l===LIVES&&!teacher()?1:0));
-function trimTickets(){const o=got()-MAXTK;if(o>0&&!teacher())S.fight.x+=o;return Math.max(0,o)}
-const ticketsLeft=()=>Math.max(0,Math.min(MAXTK,got()));
-// 이미 통과한 예선을 다시 통과했을 때: 두 개에 한 장. 가득 차 있으면 세지 않아서, 쓰고 와서 다시 풀면 된다
-function redo(key){
- if(teacher())return null;const f=S.fight,t=dayNow();
- if(f.d!==t){f.r+=f.k.length;f.k=[];f.d=t}
- if(ticketsLeft()>=MAXTK)return{full:1};
- if(f.k.includes(key))return{again:1};
- f.k.push(key);return redone()%2?{half:1}:{one:1};
-}
+const GAME=false; // 공부용: 전투·던전은 잠그고, 통과한 시험만큼 목숨을 모은다. 게임이 다 되면 true
+// 전투는 game/ 폴더의 게임에서 한다. 들어갈 때 오늘 쓸 수 있는 목숨을 넘겨주고, 다녀오면 죽은 만큼 뺀다. 안 죽고 나오면 그대로다
+const PASSKEY='eoksu.mid.fight',teacher=()=>window.Gate?.info()?.kind==='선생님';
+const held=()=>Math.max(0,S.fight.b+earned(S)-S.fight.n),dayOf=q=>S.fight.d===dayNow()?S.fight[q]:0,livesNow=()=>teacher()?99:Math.max(0,Math.min(held(),DAYMAX+dayOf('e')-dayOf('u')));
+function rollDay(){const f=S.fight,t=dayNow();if(f.d!==t){f.d=t;f.u=f.e=0}}
 function pullFight(){
  let p=null;try{p=JSON.parse(localStorage.getItem(PASSKEY))}catch{}
  if(!p||p.code!==window.Gate?.info()?.code)return;
  try{localStorage.removeItem(PASSKEY)}catch{}
- const f=okFight({...S.fight,l:p.n===S.fight.u?p.l:S.fight.l,h:p.h,hs:p.hs});
- if(heroRank(f.h)<heroRank(S.fight.h)&&p.n!==S.fight.u)f.h=S.fight.h;
- if(heroRank(f.hs)<heroRank(S.fight.hs)&&(p.n!==S.fight.u||!f.hs))f.hs=S.fight.hs;
- S.fight={...f,h:f.h||S.fight.h};save();
+ const f=S.fight,was=p.l0===undefined,again=!was&&p.t===f.lt,same=was?p.n===f.ou:p.n===f.n||again,all=p.inf||teacher()?0:was?same?Math.max(0,(f.ol||0)-p.l):0:Math.max(0,p.l0-p.l),go=Math.max(0,all-(again?f.lg||0:0));if(!was){f.lt=p.t;f.lg=all}
+ if(go){f.n+=go;if(p.d===dayNow()){rollDay();f.u+=go}}
+ for(const q of ['h','hs']){const h=okHero(p[q]);if(h&&(same||heroRank(h)>=heroRank(f[q])))f[q]=h}
+ save();
 }
 // 전투로 넘어가기 전에 게임 파일을 미리 받아 둔다
-let warmed=0;function warmFight(){if(warmed)return;warmed=1;for(const f of ['start.bin?v=1231m','atlas2.json?v=1231i','field2.json?v=1231ib'])fetch('game/'+f).then(r=>r.arrayBuffer()).catch(()=>{});fetch('game/index.html?v=0101b').then(r=>r.text()).catch(()=>{})}
+let warmed=0;function warmFight(){if(warmed)return;warmed=1;for(const f of ['start.bin?v=1231m','atlas2.json?v=1231i','field2.json?v=1231ib'])fetch('game/'+f).then(r=>r.arrayBuffer()).catch(()=>{});fetch('game/index.html?v=0103a').then(r=>r.text()).catch(()=>{})}
 let asking=false;
 async function askFight(){
  if(run||asking)return;
@@ -2232,21 +2226,17 @@ async function askFight(){
  try{await Gate.fresh()}catch{}
  asking=false;const b2=document.querySelector('.arena button');if(b2){b2.disabled=false;if(b2===b)b2.textContent=t}
  if(run)return;
- if(S.fight.l>0||teacher()){startFight();return}
- if(!ticketsLeft()){toast('예선을 통과하면 출전권이 생겨요. 이미 통과한 예선은 두 개를 다시 통과하면 한 장이에요.');return}
- ask('전투하러 갈까요?',[['출전권','처음 죽을 때 1장 씀 (지금 '+ticketsLeft()+'장)'],['목숨',LIVES+'개'],['안 죽고 나오면','그 자리에서 이어서','good'],['다 쓰면','새 출전권이 필요해요','bad'],['레벨과 장비','그대로 남아요','good']],'싸우러 가기','startFight()');
+ if(!livesNow()){toast(held()?'오늘 쓸 수 있는 목숨을 다 썼어요. 시험을 통과하면 바로 더 받아요.':'목숨이 없어요. 예선을 통과하면 2개를 받아요.');render();return}
+ startFight();
 }
 async function startFight(){
- const same=S.fight.l>0;
- if(S.fight.l<1){if(!teacher()){if(!ticketsLeft())return;S.fight.u++}S.fight.l=LIVES}
- if(!same)save();
- try{localStorage.setItem(PASSKEY,JSON.stringify({code:Gate.info().code,n:S.fight.u,l:S.fight.l,h:S.fight.h,hs:S.fight.hs}))}catch{toast('이 브라우저에 저장할 수 없어서 전투를 열 수 없어요.');return}
- if(!same){const b=document.querySelector('.arena button');if(b){b.disabled=true;b.textContent='전투로 가는 중…'}try{await Gate.flush()}catch{}}
- location.href='game/index.html?v=0101b';
+ const l=livesNow();if(l<1)return;
+ try{localStorage.setItem(PASSKEY,JSON.stringify({code:Gate.info().code,n:S.fight.n,l,l0:l,t:Date.now(),d:dayNow(),...(teacher()?{inf:1}:{}),h:S.fight.h,hs:S.fight.hs}))}catch{toast('이 브라우저에 저장할 수 없어서 전투를 열 수 없어요.');return}
+ location.href='game/index.html?v=0103a';
 }
 function fightBox(){
- const l=S.fight.l,n=ticketsHeld(),h=S.fight.h,hs=S.fight.hs,can=l>0||n>0||teacher();
- return `<div class="soonbox arena"><span><b>초원 전투${hs?` <i>${h?`바바리안 ${h.lv} · `:''}소서리스 ${hs.lv}</i>`:h?` <i>레벨 ${h.lv}</i>`:''}</b><small>${l===LIVES?`싸우던 자리에서 이어서 해요. 아직 안 죽어서 출전권은 그대로예요.`:l>0?`싸우던 판이 있어요. 목숨 ${l}개가 남았어요.`:n>0?`${!teacher()&&!S.fight.u&&!tickets()?`처음이라 출전권 ${FREETK}장을 선물로 드렸어요. `:''}출전권 한 장으로 목숨 ${LIVES}개를 받아요.`:`예선 하나(단어 ${SIZE}개)를 통과하면 출전권이 한 장 생겨요.`}${teacher()?'':n>=MAXTK?`<br><b class="tkfull">출전권이 가득 찼어요. 먼저 쓰고 오면 또 받을 수 있어요.</b>`:`<br>통과한 예선도 두 개를 다시 통과하면 한 장 더${redone()%2?' (지금 1/2)':''}.`}</small></span><em><small>출전권</small>${teacher()?'<i class="tkmax" style="font-size:.62em;opacity:1">무제한</i>':`${n}<i class="tkmax">/${MAXTK}</i>`}</em><button class="primary" onclick="${can?'askFight()':"go('quiz')"}">${l>0?'이어서 싸우기':can?'싸우러 가기':'예선 보러 가기'}</button></div>`;
+ const n=livesNow(),all=held(),h=S.fight.h,hs=S.fight.hs,can=n>0,t=teacher();
+ return `<div class="soonbox arena"><span><b>초원 전투${hs?` <i>${h?`바바리안 ${h.lv} · `:''}소서리스 ${hs.lv}</i>`:h?` <i>레벨 ${h.lv}</i>`:''}</b><small>${t?'쌤은 목숨이 줄지 않아요.':`${S.fight.f&&!S.fight.n&&!earned(S)?`처음이라 목숨 ${FREE}개를 선물로 드렸어요. `:''}${!can?all?'<b class="tkfull">오늘 목숨을 다 썼어요. 예선을 통과하면 바로 2개 더!</b>':'<b class="tkfull">목숨이 없어요. 예선을 통과하면 2개를 받아요.</b>':'죽을 때만 1개 줄어요. 그냥 나가면 그대로예요.'}<br>예선은 2개, 승급전과 배치고사는 6개. 한 번 더 통과하면 절반, 그다음은 없어요.<br>목숨은 하루 ${DAYMAX}개까지 쓰고, 오늘 시험으로 번 만큼 더 쓸 수 있어요.`}</small></span><em><small>오늘 쓸 수 있는 목숨</small>${t?'<i class="tkmax" style="font-size:.62em;opacity:1">무제한</i>':`<span class="life">♥</span> ${n}<small>모은 목숨 ${all}</small>`}</em><button class="primary" onclick="${can?'askFight()':"go('quiz')"}">${can?h||hs?'이어서 싸우기':'싸우러 가기':'시험 보러 가기'}</button></div>`;
 }
 function goalNow(){const ks=S.week&&!weekPassed(S.week)?[S.week]:WEEKS.filter(k=>!weekPassed(k)),k=ks[0];return k?{k,n:partsOf(k),boss:bossOpen(k)}:null}
 const pick1=a=>a[Math.random()*a.length|0];
@@ -2266,7 +2256,7 @@ function stageHud(){ // 첫 화면: 책 그림 옆 글자와 작은 두 줄 경�
 }
 function heroPage(){
  const h=HEROES[S.hero],b=bestLook(),k=myLook(),sk=mySkills();
- $('content').innerHTML=`<section class="panel pad stack hpage"><div class="spread"><h2>${h.names[k]}</h2><span class="jj">출전권 ${teacher()?'무제한':ticketsLeft()+'장'}</span></div>
+ $('content').innerHTML=`<section class="panel pad stack hpage"><div class="spread"><h2>${h.names[k]}</h2><span class="jj">목숨 ${teacher()?'무제한':livesNow()+'개'}</span></div>
  <div class="stagebox"><div class="stage" id="hstage"></div></div>
  <h3>영웅 고르기</h3><div class="hgrid five">${Object.entries(HEROES).map(([id,x])=>`<button ${x.soon?'disabled':''} class="${S.hero===id?'on':''}" onclick="setHero('${id}')"><span class="ph" data-h="${id}">${x.soon?'?':''}</span>${x.n}<small>${x.soon?'준비 중':S.hero===id?'키우는 중':'고르기'}</small></button>`).join('')}</div>
  <h3>모습 <small>${b+1} / 5</small></h3><div class="hgrid five">${h.names.map((n,i)=>`<button ${i>b?'disabled':''} class="${i===k?'on':''}" onclick="setLook(${i})"><span class="ph ${i>b?'dark':''}" data-h="${S.hero}" data-i="${i}"></span>${n}<small>${i>b?LOOKAT[i]+'주 통과':i===k?'지금 모습':'입기'}</small></button>`).join('')}</div>
@@ -2530,8 +2520,8 @@ function cheer(r,then,look){ // 통과: 어두운 화면에 빛의 선이 열리
  const auto=r.mode==='chunk'&&!r.opened?setTimeout(end,fx?4600+lag*1000:4200):0;
 }
 function tkBox(r){
- const t=r.tk;if(!t)return '';const n=ticketsLeft();
- return `<p class="tkline">${t.one?`<b>출전권 +1</b> 지금 ${n}장${n>=MAXTK?' (가득 참)':''}`:t.half?'<b>출전권 1/2</b> 통과한 예선을 하나 더 다시 통과하면 한 장!':t.again?'이 예선은 오늘 이미 셌어요. 내일 다시 풀거나 다른 예선을 풀면 출전권이 쌓여요.':`<b>출전권이 가득 찼어요 (${MAXTK}장)</b> 먼저 쓰고 오세요!`}</p>`;
+ const t=r.tk;if(!t)return '';
+ return `<p class="tkline">${t.n>0?`<b>♥ 목숨 +${t.n}</b> 오늘 쓸 수 있는 목숨 ${livesNow()}개`:'이 시험의 목숨은 두 번 다 받았어요. 다른 시험을 통과하면 또 받아요.'}</p>`;
 }
 function prizeBox(r){
  const p=r.prize,k=r.mode==='chunk'?r.extra.k:r.week;
@@ -2571,7 +2561,7 @@ window.App={
  take(raw,both){
   const mine={hide:S.hide,week:S.week,sound:S.sound,voice:S.voice,dir:S.dir,time:S.time};
   S={...(both?mix({...raw,live:null},{...S,live:null}):normalize({...raw,live:null})),...(both?mine:{})};
-  trimTickets();save();deck=null;result=null;if($('modal').open)$('modal').close();if(tab==='cards')tab='list';render();
+  save();deck=null;result=null;if($('modal').open)$('modal').close();if(tab==='cards')tab='list';render();
  },
  sum(){
   const all=WEEKS.flatMap(logOf),n=w=>[0,1,2,3,4,5].filter(i=>partDone(w,i)).length,k=S.week||1;
@@ -2629,7 +2619,7 @@ document.addEventListener('keydown',e=>{
 });
 window.addEventListener('beforeunload',e=>{if(run){e.preventDefault();e.returnValue=''}});
 if(S.live&&!readError){const m=S.live.m;forfeit(S.live);setTimeout(()=>toast(m==='week'?'지난 승급전을 끝내지 않아 패배로 기록했어요.':'지난 배치고사를 끝내지 않아 탈락으로 기록했어요.'),300)}
-pullFight();if(trimTickets())save();render();
+pullFight();render();
 addEventListener('pageshow',e=>{if(e.persisted&&localStorage.getItem(PASSKEY)){pullFight();if(!run)render()}});
 
 </script>
